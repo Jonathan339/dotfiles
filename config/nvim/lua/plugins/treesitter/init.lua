@@ -119,7 +119,12 @@ return {
   lazy = false,
   build = function()
     add_cli_to_path()
-    vim.cmd('TSUpdate')
+    -- TSUpdate lo registra plugin/nvim-treesitter.lua; cuando lazy ejecuta
+    -- build como función Lua no carga ese plugin automáticamente.
+    vim.cmd.runtime('plugin/nvim-treesitter.lua')
+    if vim.fn.exists(':TSUpdate') == 2 then
+      vim.cmd('TSUpdate')
+    end
   end,
   config = function()
     add_cli_to_path()
